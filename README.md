@@ -1,6 +1,10 @@
 # Gabriel Lemes Portfolio - Astro
 
-Astro version of the original Next.js portfolio, keeping the same React components, language toggle, theme toggle, typography, icons, copy, links, and public assets.
+Portfolio built with Astro and React, with Portuguese and English content.
+
+## Typography
+
+Body text uses [Libron v0.31](https://github.com/nicoverbruggen/libron/releases/tag/v0.31), self-hosted in `public/fonts/libron/v0.31/`. The four WOFF2 files are unmodified official release assets, with their SIL Open Font License and copyright notices stored alongside them. The regular face is preloaded; all faces use `font-display: swap`. Headings use Encode Sans Condensed from Google Fonts.
 
 ## Commands
 
