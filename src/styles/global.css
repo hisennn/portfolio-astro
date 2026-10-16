@@ -1,37 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Libron";
-  src: url("/fonts/libron/v0.31/Libron-Regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Libron";
-  src: url("/fonts/libron/v0.31/Libron-Bold.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Libron";
-  src: url("/fonts/libron/v0.31/Libron-Italic.woff2") format("woff2");
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Libron";
-  src: url("/fonts/libron/v0.31/Libron-BoldItalic.woff2") format("woff2");
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-}
-
 @view-transition {
   navigation: auto;
 }
@@ -57,8 +25,8 @@
   --card-radius: 0;
   --page-max: 67.5rem;
   --page-gutter: clamp(1.25rem, 4vw, 3rem);
-  --font-heading: "Encode Sans Condensed", system-ui, -apple-system, sans-serif;
-  --font-body: "Libron", Georgia, "Times New Roman", serif;
+  --font-heading: "Encode Sans Condensed", "Asap", system-ui, -apple-system, sans-serif;
+  --font-body: "Asap", system-ui, -apple-system, sans-serif;
   --font-reading: clamp(1rem, 0.975rem + 0.075vw, 1.0625rem);
   --font-prose: clamp(0.9375rem, 0.925rem + 0.05vw, 1rem);
   --font-detail: clamp(0.875rem, 0.85rem + 0.075vw, 0.9375rem);
