@@ -112,7 +112,7 @@ const skillGroups: Array<{
 
 const SkillItem = ({ skill }: { skill: Skill }) => {
   return (
-    <li className="skill-card-item">
+    <li className="skill-card-item marker-link">
       {skill.iconSrc ? (
         <span
           aria-hidden="true"
@@ -128,7 +128,7 @@ const SkillItem = ({ skill }: { skill: Skill }) => {
           className={`${skill.icon} skill-card-glyph`}
         ></i>
       )}
-      <span>{skill.name}</span>
+      <span className="marker-label">{skill.name}</span>
     </li>
   );
 };

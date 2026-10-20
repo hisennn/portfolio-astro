@@ -86,7 +86,7 @@ export default function Footer() {
 
   return (
     <footer id="contact" className="site-footer" ref={footerRef} data-visible="false">
-      <img className="footer-floral" src="/images/footer-hanging-flowers.png" alt="" aria-hidden="true" width={1536} height={1024} decoding="async" />
+      <img className="footer-floral" src="/images/editorial-hanging.webp" alt="" aria-hidden="true" width={1536} height={1024} loading="lazy" decoding="async" />
       <div className="footer-inner">
         <div className="footer-content">
           <div className="footer-cta">

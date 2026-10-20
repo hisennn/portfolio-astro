@@ -6,7 +6,6 @@ import Icon from './Icon';
 const texts = {
   pt: {
     name: 'Gabriel Lemes',
-    role: 'Desenvolvedor Web Full Stack',
     location: 'Batatais, SP, Brasil',
     downloadResume: 'Currículo',
     about: 'Crio e mantenho sites e sistemas para empresas e profissionais. Trabalho na interface, no banco de dados, nas integrações e na publicação dos projetos.',
@@ -14,7 +13,6 @@ const texts = {
   },
   en: {
     name: 'Gabriel Lemes',
-    role: 'Full-Stack Web Developer',
     location: 'Batatais, SP, Brazil',
     downloadResume: 'Resume',
     about: 'I build and maintain websites and systems for businesses and professionals. My work covers user interfaces, database management, integration, and deployment.',
@@ -38,8 +36,22 @@ export default function Hero() {
       </div>
 
       <div className="hero-content">
-        <div className="hero-identity">
-          <p className="hero-role">{texts[lang].role}</p>
+        <div className="hero-copy">
+          <p className="hero-about">{texts[lang].about}</p>
+          <div className="hero-actions">
+            <a href="#projects" className="hero-action-link hero-action-primary">
+              <span>{texts[lang].projects}</span>
+              <Icon name="arrow-down" size={14} />
+            </a>
+            <a
+              href={resumeHref}
+              download={resumeDownloadName}
+              className="hero-action-link marker-link"
+            >
+              <Icon name="download-simple" size={14} />
+              <span className="marker-label">{texts[lang].downloadResume}</span>
+            </a>
+          </div>
           <div className="hero-contacts">
             <a href="mailto:gabrielsilvarz@outlook.com" className="hero-contact-item">
               <Icon name="envelope" size={15} />
@@ -52,23 +64,7 @@ export default function Hero() {
           </div>
           <p className="hero-location">{texts[lang].location}</p>
         </div>
-        <div className="hero-description">
-          <p className="hero-about">{texts[lang].about}</p>
-          <div className="hero-actions">
-            <a href="#projects" className="hero-action-link hero-action-primary">
-              <span>{texts[lang].projects}</span>
-              <Icon name="arrow-down" size={14} />
-            </a>
-            <a
-              href={resumeHref}
-              download={resumeDownloadName}
-              className="hero-action-link"
-            >
-              <Icon name="download-simple" size={14} />
-              <span>{texts[lang].downloadResume}</span>
-            </a>
-          </div>
-        </div>
+        <img className="hero-floral" src="/images/editorial-flowers.webp" alt="" aria-hidden="true" width={1536} height={1024} fetchPriority="high" decoding="async" />
       </div>
     </section>
   );

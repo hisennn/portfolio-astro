@@ -84,10 +84,10 @@ export default function Header({ projectPage = false }: { projectPage?: boolean 
         {projectPage && (
           <a
             href="/#projects"
-            className="project-header-back"
+            className="project-header-back marker-link"
           >
             <Icon name="arrow-left" size={14} />
-            <span>{language === 'en' ? 'Back' : 'Voltar'}</span>
+            <span className="marker-label">{language === 'en' ? 'Back' : 'Voltar'}</span>
           </a>
         )}
         <a href="/" className="site-header-brand">
@@ -95,9 +95,9 @@ export default function Header({ projectPage = false }: { projectPage?: boolean 
         </a>
         {!projectPage && (
           <nav className="site-header-links" aria-label={language === 'en' ? 'Main navigation' : 'Navegação principal'}>
-            <a href="#projects">{language === 'en' ? 'Work' : 'Projetos'}</a>
-            <a href="#experience">{language === 'en' ? 'Experience' : 'Experiência'}</a>
-            <a href="#contact">{language === 'en' ? 'Contact' : 'Contato'}</a>
+            <a href="#projects" className="marker-link"><span className="marker-label">{language === 'en' ? 'Work' : 'Projetos'}</span></a>
+            <a href="#experience" className="marker-link"><span className="marker-label">{language === 'en' ? 'Experience' : 'Experiência'}</span></a>
+            <a href="#contact" className="marker-link"><span className="marker-label">{language === 'en' ? 'Contact' : 'Contato'}</span></a>
           </nav>
         )}
         <div className="site-header-controls flex items-center gap-2">

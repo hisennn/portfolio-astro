@@ -18,7 +18,6 @@ export default function App({ projectPreviews }: { projectPreviews: ProjectPrevi
           <Header />
           <main className="home-main">
             <div className="hero-layout">
-              <img className="hero-floral" src="/images/blue-flowers-original.png" alt="" aria-hidden="true" width={1536} height={1024} decoding="async" />
               <Hero />
             </div>
             <Projects previews={projectPreviews} />

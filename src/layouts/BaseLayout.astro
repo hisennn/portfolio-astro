@@ -33,7 +33,7 @@ const imageUrl = image.startsWith("http") ? image : new URL(image, siteUrl).toSt
     <meta name="description" content={description} />
     <meta name="author" content="Gabriel Lemes" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#001080" />
+    <meta name="theme-color" content="#f4f1e8" />
     <meta name="color-scheme" content="light" />
     <meta http-equiv="Content-Language" content="pt-BR, en" />
     <meta property="og:type" content="website" />
@@ -67,6 +67,7 @@ const imageUrl = image.startsWith("http") ? image : new URL(image, siteUrl).toSt
       })();
     </script>
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="preload" href="/fonts/libron-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -65,7 +65,7 @@ export default function ExperienceSkills() {
       <div className="floral-trail" aria-hidden="true">
         <div className="floral-trail-stage">
           <div className="floral-trail-reveal" ref={revealRef}>
-            <img ref={imageRef} src="/images/floral-vine.png" alt="" width={1536} height={1024} loading="lazy" decoding="async" />
+            <img ref={imageRef} src="/images/editorial-flowers.webp" alt="" width={1536} height={1024} loading="lazy" decoding="async" />
           </div>
         </div>
       </div>

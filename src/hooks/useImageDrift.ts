@@ -9,7 +9,7 @@ export function useImageDrift() {
 
     const collect = () => {
       imgs = Array.from(document.querySelectorAll<HTMLImageElement>(
-        '.project-card-media img, .project-detail-media-frame img, .hero-floral'
+        '.project-card-media img, .project-detail-media-frame img'
       ));
     };
 

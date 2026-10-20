@@ -20,7 +20,7 @@ const projectPreviews = Object.fromEntries(
       isadora,
       coordinates,
     }).map(async ([key, src]) => {
-      const image = await getImage({ src, width: 1200, height: 750, fit: "contain", background: "#eceef1", format: "webp", quality: 80 });
+      const image = await getImage({ src, width: 1200, height: 750, fit: "contain", background: "#e8e4d9", format: "webp", quality: 80 });
       return [key, image.src];
     })
   )

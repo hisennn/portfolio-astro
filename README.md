@@ -1,6 +1,6 @@
 # Gabriel Lemes Portfolio - Astro
 
-Astro version of the original Next.js portfolio, keeping the same React components, language toggle, theme toggle, typography, icons, copy, links, and public assets.
+Personal portfolio built with Astro and React, with Portuguese and English content, self-hosted Libron body typography, and editorial paper artwork.
 
 ## Commands
 

@@ -112,7 +112,6 @@ export default function Projects({ previews }: { previews: ProjectPreviews }) {
     <section id="projects" className="project-list-section" aria-labelledby="projects-heading">
       {[projects.slice(0, 2), projects.slice(2)].map((group, groupIndex) => (
         <div key={groupIndex} className={groupIndex === 0 ? 'project-featured-group' : 'project-compact-group'}>
-          {groupIndex === 0 && <img className="project-landscape" src="/images/fantasy-cliff-castle.webp" alt="" aria-hidden="true" width={1536} height={1024} loading="lazy" decoding="async" />}
           {groupIndex === 0 && <div className="project-section-heading">
             <h2 id="projects-heading" className="section-heading">{copy.title}</h2>
           </div>}
@@ -141,8 +140,8 @@ export default function Projects({ previews }: { previews: ProjectPreviews }) {
                       </li>
                     ))}
                   </ul>
-                  <a href={item.href} className="project-card-link" aria-label={`${copy.open}: ${item.name}`}>
-                    <span>{copy.open}</span>
+                  <a href={item.href} className="project-card-link marker-link" aria-label={`${copy.open}: ${item.name}`}>
+                    <span className="marker-label">{copy.open}</span>
                     <Icon name="arrow-up-right" size={14} className="project-card-arrow" />
                   </a>
                 </div>
@@ -163,6 +162,7 @@ export default function Projects({ previews }: { previews: ProjectPreviews }) {
               </article>
             ))}
           </div>
+          {groupIndex === 0 && <img className="project-landscape" src="/images/editorial-landscape.webp" alt="" aria-hidden="true" width={1536} height={1024} loading="lazy" decoding="async" />}
         </div>
       ))}
     </section>
