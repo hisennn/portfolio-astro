@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../hooks/useLanguage';
-import { projects, projectCategories, projectCopy } from '../projects';
+import { projects } from '../projects';
 import Education from './Education';
 import Icon from './Icon';
 
@@ -160,16 +160,9 @@ export default function Header({ projectPage = false }: { projectPage?: boolean 
             <div className="nav-panel">
               <div className="nav-scroll">
                 <div id="nav-projects" className="nav-view" hidden>
-                  <div className="nav-projects">
-                    {projectCategories.map(category => (
-                      <div key={category}>
-                        <p className="nav-category">{projectCopy[lang][category]}</p>
-                        <ul>{projects.filter(item => item.category === category).map(item => (
-                          <li key={item.href}><a href={item.href}>{item.name}</a></li>
-                        ))}</ul>
-                      </div>
-                    ))}
-                  </div>
+                  <ul className="nav-projects">
+                    {projects.map(item => <li key={item.href}><a href={item.href}>{item.name}</a></li>)}
+                  </ul>
                   <a className="nav-all" href={prefix + '#projects'}>
                     {pt ? 'Todos os projetos' : 'All projects'}<Icon name="arrow-right" size={14} />
                   </a>

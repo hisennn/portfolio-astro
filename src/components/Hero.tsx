@@ -7,14 +7,14 @@ const texts = {
     location: 'Batatais, SP, Brasil',
     contact: 'Contato',
     resume: 'Currículo',
-    about: 'Desenvolvo sites e sistemas web e acompanho os projetos da definição do escopo à publicação. Também trabalho com atendimento ao cliente e apoio às operações, incluindo e-commerce e logística de loja.'
+    about: 'Desenvolvo sites e sistemas web e acompanho os projetos da definição do escopo à publicação. Também apoio operações de e-commerce e logística de loja e tenho experiência no contato com clientes.'
   },
   en: {
     role: 'Web development and operations',
     location: 'Batatais, SP, Brazil',
     contact: 'Contact',
     resume: 'Résumé',
-    about: 'I build websites and web applications and see projects through from scoping to launch. I also work in customer service and support day-to-day operations, including e-commerce and store logistics.'
+    about: 'I build websites and web applications and see projects through from scoping to launch. I also support e-commerce and store operations and have experience working with customers.'
   }
 } as const;
 

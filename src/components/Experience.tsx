@@ -25,12 +25,12 @@ const experiences = [
     date: { pt: 'dez. 2026 — atual', en: 'Dec 2026 — Present' },
     items: {
       pt: [
-        'Atendo clientes na loja e ajudo nas rotinas de caixa.',
-        'Dou suporte à operação do e-commerce e à logística da loja.'
+        'Apoio a operação do e-commerce e a logística da loja.',
+        'Auxilio nas rotinas de caixa, onde também tenho contato com os clientes.'
       ],
       en: [
-        'Assist customers in store and help with checkout.',
-        'Support e-commerce operations and store logistics.'
+        'Support e-commerce operations and store logistics.',
+        'Help with register duties and assist customers at checkout.'
       ]
     },
     locationDetails: { pt: 'Batatais, SP, Brasil', en: 'Batatais, SP, Brazil' },

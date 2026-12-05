@@ -1,9 +1,9 @@
 export const projectCopy = {
   pt: {
-    title: 'Projetos web',
-    otherApplications: 'Outras aplicações',
-    applications: 'Sistemas e aplicações',
-    websites: 'Sites',
+    title: 'Projetos',
+    moreProjects: 'Ver mais projetos',
+    fewerProjects: 'Recolher projetos',
+    experienceLink: 'Ver experiência',
     brcPortal:
       'Portal interno da Baltimore Re-Construction para organizar clientes, projetos, arquivos, seleções de materiais, contratos e comunicação.',
     kiromilog:
@@ -18,10 +18,10 @@ export const projectCopy = {
       'Ferramenta para salvar, organizar e reencontrar coordenadas do Minecraft.'
   },
   en: {
-    title: 'Web projects',
-    otherApplications: 'Other applications',
-    applications: 'Systems and applications',
-    websites: 'Websites',
+    title: 'Projects',
+    moreProjects: 'See more projects',
+    fewerProjects: 'Show fewer projects',
+    experienceLink: 'View experience',
     brcPortal:
       "Baltimore Re-Construction's internal portal for organizing clients, projects, files, material selections, contracts, and communication.",
     kiromilog:
@@ -42,39 +42,34 @@ export const projects = [
     name: 'BRC Client Portal',
     href: '/projects/brc-client-portal/',
     descKey: 'brcPortal',
-    preview: 'brc', category: 'applications'
+    preview: 'brc'
   },
   {
     name: 'Kiromilog',
     href: '/projects/kiromilog/',
     descKey: 'kiromilog',
-    preview: 'kiromilog', category: 'applications'
+    preview: 'kiromilog'
   },
   {
     name: 'Baltimore Re-Construction',
     href: '/projects/baltimore-reconstruction/',
-    descKey: 'baltre',
-    category: 'websites'
+    descKey: 'baltre'
   },
   {
     name: 'Ana Zabala Portfolio',
     href: '/projects/ana-zabala/',
-    descKey: 'ana',
-    category: 'websites'
+    descKey: 'ana'
   },
   {
     name: 'Isadora Tomazini',
     href: '/projects/isadora-tomazini/',
-    descKey: 'isaPsi',
-    category: 'websites'
+    descKey: 'isaPsi'
   },
   {
     name: 'Coordinate Saver',
     href: '/projects/coordinate-saver/',
-    descKey: 'coord',
-    category: 'applications'
+    descKey: 'coord'
   }
 ] as const;
 
 export type Project = (typeof projects)[number];
-export const projectCategories = ['applications', 'websites'] as const;
