@@ -83,14 +83,14 @@ main:focus { outline: none; }
   .project-link:is(:hover, :focus-visible) .project-heading i { translate: 2px -1px; }
 
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
-    :is(.additional, .project-detail-overview, .project-directory) { interpolate-size: allow-keywords; }
-    :is(.additional, .project-detail-overview, .project-directory)::details-content {
+    :is(.project-detail-overview, .project-directory) { interpolate-size: allow-keywords; }
+    :is(.project-detail-overview, .project-directory)::details-content {
       block-size: 0;
       opacity: 0;
       overflow: clip;
       transition: block-size 240ms ease, opacity 180ms ease, content-visibility 240ms allow-discrete;
     }
-    :is(.additional, .project-detail-overview, .project-directory)[open]::details-content { block-size: auto; opacity: 1; }
+    :is(.project-detail-overview, .project-directory)[open]::details-content { block-size: auto; opacity: 1; }
   }
 }
 .settings, .languages { display: inline-flex; align-items: center; }
@@ -150,17 +150,13 @@ main:focus { outline: none; }
 .role-record ul { padding-left: 1.22em; margin-top: 12px; }
 .role-record li { margin-top: 7px; }
 .role-record li::marker { color: var(--accent); font-size: .78em; }
-.skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px clamp(24px, 4vw, 52px); max-width: 880px; }
-.skill-group h3 { margin-bottom: 4px; font-size: 16px; font-weight: 620; line-height: 1.3; }
+.skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px clamp(24px, 4vw, 52px); }
+.skill-group :is(h3, h4) { margin: 0 0 4px; font-size: 16px; font-weight: 620; line-height: 1.3; }
 .skill-group p { color: var(--secondary); font-size: 16px; line-height: 1.5; }
-.additional { margin-top: 12px; }
-.additional summary { display: flex; align-items: center; width: fit-content; gap: 6px; min-height: 35px; font-size: 14px; font-weight: 500; list-style: none; }
-.additional summary::-webkit-details-marker { display: none; }
-.additional summary:hover { color: var(--accent); text-decoration: underline; }
-.additional[open] summary i { rotate: 180deg; }
-.additional .skill-grid { padding-block: 7px 12px; }
+.technical-skills { margin-top: clamp(22px, 3vw, 34px); padding: clamp(16px, 2.2vw, 24px); border: 1px solid var(--border); border-radius: 10px; }
+.technical-skills > h3 { margin-bottom: 16px; font-size: 19px; font-weight: 565; line-height: 1.25; letter-spacing: -.025em; }
 @media (min-width: 760px) {
-  .profile-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+  .profile-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 

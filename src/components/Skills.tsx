@@ -1,6 +1,5 @@
 'use client';
 
-import Icon from './Icon';
 import { useLanguage } from '../hooks/useLanguage';
 
 const texts = {
@@ -79,15 +78,15 @@ export default function Skills() {
           <div className="skill-group" key={group.title}><h3>{group.title}</h3><p>{group.items}</p></div>
         ))}
       </div>
-      <details className="additional">
-        <summary>{copy.technicalTitle}<Icon name="caret-down" size={14} /></summary>
+      <div className="technical-skills">
+        <h3>{copy.technicalTitle}</h3>
         <div className="skill-grid">
           {skillGroups.map(group => (
-            <div className="skill-group" key={group.en}><h3>{group[lang]}</h3><p>{group.items}</p></div>
+            <div className="skill-group" key={group.en}><h4>{group[lang]}</h4><p>{group.items}</p></div>
           ))}
-          <div className="skill-group"><h3>{copy.practicesTitle}</h3><p>{copy.practices.join(' · ')}</p></div>
+          <div className="skill-group"><h4>{copy.practicesTitle}</h4><p>{copy.practices.join(' · ')}</p></div>
         </div>
-      </details>
+      </div>
     </section>
   );
 }
