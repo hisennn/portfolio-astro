@@ -26,3 +26,48 @@ const { titlePt, titleEn, descriptionPt, descriptionEn } = Astro.props;
     <slot />
   </div>
 </section>
+
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('.project-detail-gallery')) {
+    const slides = Array.from(gallery.querySelectorAll<HTMLElement>('.project-detail-media-row'));
+    if (slides.length < 2) continue;
+
+    const controls = document.createElement('div');
+    controls.className = 'media-buttons';
+    controls.innerHTML = [
+      ['-1', '←', 'Mídia anterior', 'Previous media'],
+      ['1', '→', 'Próxima mídia', 'Next media']
+    ].map(([step, arrow, pt, en]) =>
+      '<button type="button" data-step="' + step + '"><span aria-hidden="true">' + arrow +
+      '</span><span class="sr-only"><span data-lang="pt">' + pt + '</span><span data-lang="en">' +
+      en + '</span></span></button>'
+    ).join('');
+    gallery.append(controls);
+    const buttons = controls.querySelectorAll<HTMLButtonElement>('button');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+
+    function update() {
+      slides.forEach((slide, index) => { slide.hidden = index !== current; });
+      buttons[0].setAttribute('aria-disabled', String(current === 0));
+      buttons[1].setAttribute('aria-disabled', String(current === slides.length - 1));
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        slides[current].querySelector('video')?.pause();
+        const step = Number(button.dataset.step);
+        current += step;
+        update();
+        if (!motion.matches) {
+          slides[current].animate(
+            [{ opacity: .72, translate: (step * 5) + 'px 0' }, { opacity: 1, translate: '0 0' }],
+            { duration: 210, easing: 'ease-out' }
+          );
+        }
+      });
+    }
+    update();
+  }
+</script>

@@ -1,195 +1,207 @@
-'use client';
-
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../hooks/useLanguage';
+import { projects, projectCategories, projectCopy } from '../projects';
+import Education from './Education';
 import Icon from './Icon';
 
 export default function Header({ projectPage = false }: { projectPage?: boolean }) {
-  const { language, setLanguage } = useLanguage();
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isPastHero, setIsPastHero] = useState(false);
-  const [isPastContent, setIsPastContent] = useState(false);
-  const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
-  const languageMenuButton = useRef<HTMLButtonElement>(null);
-  const languageMenuPointerType = useRef<string | null>(null);
+  const { lang, setLanguage } = useLanguage();
+  const [dark, setDark] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const prefix = projectPage ? '/' : '';
+  const pt = lang === 'pt';
 
   useEffect(() => {
-    const updateScroll = () => {
-      setIsScrolled(current => window.scrollY > 80 ? true : window.scrollY < 16 ? false : current);
-    };
-    updateScroll();
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    return () => window.removeEventListener('scroll', updateScroll);
-  }, []);
+    setDark(document.documentElement.dataset.theme === 'dark');
+    const masthead = header.current;
+    if (!masthead) return;
 
-  useEffect(() => {
-    const hero = document.querySelector(projectPage ? '.project-detail-band' : '.project-featured-group');
+    const navigation = masthead.querySelector<HTMLElement>('.main-nav')!;
+    const popover = navigation.querySelector<HTMLElement>('.nav-popover')!;
+    const scroll = popover.querySelector<HTMLElement>('.nav-scroll')!;
+    const triggers = Array.from(navigation.querySelectorAll<HTMLButtonElement>('.nav-trigger'));
+    const views = new Map(triggers.map(trigger => [trigger, document.getElementById(trigger.getAttribute('aria-controls')!)!]));
+    const compact = matchMedia('(max-width: 720px)');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    let active: HTMLButtonElement | undefined;
+    let closeTimer: ReturnType<typeof setTimeout> | undefined;
 
-    let heroObserver: IntersectionObserver | null = null;
-    if (hero) {
-      heroObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.target === hero) {
-              setIsPastHero(entry.boundingClientRect.bottom <= 0);
-            }
-          }
-        },
-        { threshold: [0, 0.05] }
-      );
-      heroObserver.observe(hero);
+    function positionMenu() {
+      if (!active || !masthead) return;
+      const anchor = active.getBoundingClientRect();
+      const bounds = masthead.getBoundingClientRect();
+      const left = compact.matches ? 0 : Math.min(anchor.left - bounds.left, bounds.width - popover.offsetWidth);
+      popover.style.setProperty('--menu-x', Math.round(left) + 'px');
+      popover.style.setProperty('--menu-y', Math.round(anchor.bottom - bounds.top + 1) + 'px');
+      popover.style.setProperty('--menu-height', (views.get(active)!.scrollHeight + 2) + 'px');
     }
 
-    const HIDE_AT = 0.98;
-    let frame = 0;
-    const updatePastContent = () => {
-      frame = 0;
-      const lift = document.querySelector('.site-lift') as HTMLElement | null;
-      if (!lift) {
-        setIsPastContent(false);
+    function showMenu(next?: HTMLButtonElement) {
+      clearTimeout(closeTimer);
+      if (next === active) return;
+      const previous = active;
+      active = next;
+      popover.toggleAttribute('data-switching', Boolean(previous && next));
+      if (previous) {
+        previous.setAttribute('aria-expanded', 'false');
+        views.get(previous)!.hidden = true;
+      }
+      popover.inert = !next;
+      popover.toggleAttribute('data-open', Boolean(next));
+      if (!next) return;
+
+      const view = views.get(next)!;
+      next.setAttribute('aria-expanded', 'true');
+      view.hidden = false;
+      positionMenu();
+      scroll.scrollTop = 0;
+      if (previous && !motion.matches) {
+        const offset = triggers.indexOf(next) > triggers.indexOf(previous) ? 9 : -9;
+        view.animate([{ opacity: .45, translate: offset + 'px 0' }, { opacity: 1, translate: '0 0' }], {
+          duration: 190,
+          easing: 'ease-out'
+        });
+      }
+    }
+
+    function scheduleClose(event: PointerEvent) {
+      if (event.pointerType !== 'mouse' || !active || popover.contains(document.activeElement)) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => showMenu(), 115);
+    }
+
+    for (const trigger of triggers) {
+      trigger.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') showMenu(trigger);
+      }, options);
+      trigger.addEventListener('pointerleave', scheduleClose, options);
+      trigger.addEventListener('click', event => {
+        if (event.pointerType === 'mouse' && active === trigger) return;
+        showMenu(active === trigger ? undefined : trigger);
+      }, options);
+    }
+    popover.addEventListener('pointerenter', () => clearTimeout(closeTimer), options);
+    popover.addEventListener('pointerleave', scheduleClose, options);
+    popover.addEventListener('click', event => {
+      if (!(event.target instanceof Element) || !event.target.closest('a') || !active) return;
+      const previous = active;
+      showMenu();
+      if (document.activeElement === document.body) previous.focus({ preventScroll: true });
+    }, options);
+    navigation.addEventListener('keydown', event => {
+      const trigger = triggers.find(item => item === event.target);
+      if (event.key === 'ArrowDown' && trigger) {
+        event.preventDefault();
+        showMenu(trigger);
+        views.get(trigger)!.querySelector('a')?.focus();
         return;
       }
-      const viewportH = window.innerHeight || 1;
-      const liftBottom = lift.offsetTop + lift.offsetHeight;
-      const gap = document.documentElement.scrollHeight - liftBottom;
-      const progress = gap > 0
-        ? (window.scrollY + viewportH - liftBottom) / gap
-        : 1;
-      setIsPastContent(gap > 0 && progress >= HIDE_AT);
-    };
-    const schedulePastContent = () => {
-      if (!frame) frame = requestAnimationFrame(updatePastContent);
-    };
+      if (event.key !== 'Tab' || !active) return;
+      const links = Array.from(views.get(active)!.querySelectorAll('a'));
+      if ((!event.shiftKey && event.target === active) || (event.shiftKey && event.target === links[0])) {
+        event.preventDefault();
+        (event.shiftKey ? active : links[0])?.focus();
+      } else if (!event.shiftKey && event.target === links.at(-1)) {
+        event.preventDefault();
+        const next = triggers[triggers.indexOf(active) + 1] || navigation.querySelector<HTMLAnchorElement>('.nav-contact');
+        next?.focus();
+      }
+    }, options);
+    navigation.addEventListener('focusout', event => {
+      if (!active || (event.target !== active && !popover.contains(event.target as Node))) return;
+      if (event.relatedTarget !== active && !popover.contains(event.relatedTarget as Node | null)) showMenu();
+    }, options);
+    document.addEventListener('click', event => {
+      if (!(event.target instanceof Element)) return;
+      if (!navigation.contains(event.target) || event.target.closest('.nav-contact')) showMenu();
+    }, options);
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !active) return;
+      if (popover.contains(document.activeElement)) active.focus();
+      showMenu();
+    }, options);
 
-    updatePastContent();
-    window.addEventListener('scroll', schedulePastContent, { passive: true });
-    window.addEventListener('resize', schedulePastContent);
+    const size = new ResizeObserver(positionMenu);
+    size.observe(masthead);
+    for (const view of views.values()) size.observe(view);
+    if (location.hash === '#education') showMenu(triggers[1]);
     return () => {
-      heroObserver?.disconnect();
-      window.removeEventListener('scroll', schedulePastContent);
-      window.removeEventListener('resize', schedulePastContent);
-      if (frame) cancelAnimationFrame(frame);
+      showMenu();
+      controller.abort();
+      size.disconnect();
     };
-  }, [projectPage]);
+  }, []);
 
-  const selectLanguage = (nextLanguage: 'pt' | 'en') => {
-    setLanguage(nextLanguage);
-    setIsLanguageMenuOpen(false);
-    languageMenuButton.current?.focus({ preventScroll: true });
-  };
+  function toggleTheme() {
+    const theme = dark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#fff' : '#181a20');
+    try { localStorage.setItem('theme', theme); } catch {}
+    setDark(!dark);
+  }
 
+  const themeLabel = dark ? (pt ? 'Usar tema claro' : 'Use light theme') : (pt ? 'Usar tema escuro' : 'Use dark theme');
   return (
-    <header className="site-nav top-0 z-50" data-scrolled={isScrolled} data-past-hero={isPastHero} data-past-content={isPastContent}>
-      <div className={`site-header-inner ${projectPage ? 'site-header-project' : 'flex items-center justify-between'}`}>
-        {projectPage && (
-          <a
-            href="/#projects"
-            className="project-header-back marker-link"
-          >
-            <Icon name="arrow-left" size={14} />
-            <span className="marker-label">{language === 'en' ? 'Back' : 'Voltar'}</span>
-          </a>
-        )}
-        <a href="/" className="site-header-brand">
-          Gabriel
-        </a>
-        {!projectPage && (
-          <nav className="site-header-links" aria-label={language === 'en' ? 'Main navigation' : 'Navegação principal'}>
-            <a href="#projects" className="marker-link"><span className="marker-label">{language === 'en' ? 'Work' : 'Projetos'}</span></a>
-            <a href="#experience" className="marker-link"><span className="marker-label">{language === 'en' ? 'Experience' : 'Experiência'}</span></a>
-            <a href="#contact" className="marker-link"><span className="marker-label">{language === 'en' ? 'Contact' : 'Contato'}</span></a>
-          </nav>
-        )}
-        <div className="site-header-controls flex items-center gap-2">
-          <div
-            className={`language-menu ${isLanguageMenuOpen ? 'is-open' : ''}`}
-            onPointerEnter={(event) => event.pointerType === 'mouse' && setIsLanguageMenuOpen(true)}
-            onPointerLeave={(event) => event.pointerType === 'mouse' && setIsLanguageMenuOpen(false)}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) {
-                setIsLanguageMenuOpen(false);
-              }
-            }}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') {
-                setIsLanguageMenuOpen(false);
-                languageMenuButton.current?.focus({ preventScroll: true });
-              }
-            }}
-          >
-            <button
-              ref={languageMenuButton}
-              type="button"
-              className="language-menu-trigger"
-              aria-label={language === 'en' ? 'English — change language' : 'Português — alterar idioma'}
-              aria-expanded={isLanguageMenuOpen}
-              aria-haspopup="true"
-              aria-controls="language-menu-options"
-              onPointerDown={(event) => {
-                languageMenuPointerType.current = event.pointerType;
-              }}
-              onClick={() => {
-                setIsLanguageMenuOpen((isOpen) =>
-                  languageMenuPointerType.current === 'mouse' ? true : !isOpen
-                );
-                languageMenuPointerType.current = null;
-              }}
-            >
-              <span className="language-menu-label">
-                {language === 'en' ? 'EN' : 'PT'}
-              </span>
-              <Icon name="caret-down" size={13} className="language-menu-chevron" />
-            </button>
-
-            <div
-              id="language-menu-options"
-              className="language-menu-panel"
-              aria-hidden={!isLanguageMenuOpen}
-            >
-              <div className="language-menu-surface">
-                <button
-                  type="button"
-                  className="language-menu-option"
-                  data-selected={language === 'pt'}
-                  tabIndex={isLanguageMenuOpen ? 0 : -1}
-                  onClick={() => selectLanguage('pt')}
-                >
-                  <span className="language-flag-mono" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.2">
-                      <rect x="0.6" y="0.6" width="14.8" height="14.8" />
-                      <polygon points="8,2.8 13.2,8 8,13.2 2.8,8" />
-                      <circle cx="8" cy="8" r="2.2" />
-                    </svg>
-                  </span>
-                  <span>Português</span>
-                  {language === 'pt' && <Icon name="check" size={12} className="language-menu-check ml-auto" />}
-                </button>
-                <button
-                  type="button"
-                  className="language-menu-option"
-                  data-selected={language === 'en'}
-                  tabIndex={isLanguageMenuOpen ? 0 : -1}
-                  onClick={() => selectLanguage('en')}
-                >
-                  <span className="language-flag-mono" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.2">
-                      <rect x="0.6" y="0.6" width="14.8" height="14.8" />
-                      <rect x="0.6" y="0.6" width="6.6" height="6.6" fill="currentColor" />
-                      <line x1="7.2" y1="2.6" x2="15.4" y2="2.6" />
-                      <line x1="7.2" y1="5" x2="15.4" y2="5" />
-                      <line x1="0.6" y1="9.4" x2="15.4" y2="9.4" />
-                      <line x1="0.6" y1="12.2" x2="15.4" y2="12.2" />
-                    </svg>
-                  </span>
-                  <span>English</span>
-                  {language === 'en' && <Icon name="check" size={12} className="language-menu-check ml-auto" />}
-                </button>
+    <>
+      <a className="skip" href="#main">{pt ? 'Ir para o conteúdo' : 'Skip to content'}</a>
+      <header className="masthead" ref={header}>
+        <a className="brand" href={projectPage ? '/' : '#inicio'}>Gabriel Lemes</a>
+        <nav className="main-nav" aria-label={pt ? 'Navegação principal' : 'Main navigation'}>
+          <button className="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-projects">
+            {pt ? 'Projetos' : 'Projects'}<Icon name="caret-down" size={13} />
+          </button>
+          <button className="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-profile">
+            {pt ? 'Trajetória' : 'Background'}<Icon name="caret-down" size={13} />
+          </button>
+          <a className="nav-contact" href="#contact">{pt ? 'Contato' : 'Contact'}</a>
+          <div className="nav-popover" inert>
+            <div className="nav-panel">
+              <div className="nav-scroll">
+                <div id="nav-projects" className="nav-view" hidden>
+                  <div className="nav-projects">
+                    {projectCategories.map(category => (
+                      <div key={category}>
+                        <p className="nav-category">{projectCopy[lang][category]}</p>
+                        <ul>{projects.filter(item => item.category === category).map(item => (
+                          <li key={item.href}><a href={item.href}>{item.name}</a></li>
+                        ))}</ul>
+                      </div>
+                    ))}
+                  </div>
+                  <a className="nav-all" href={prefix + '#projects'}>
+                    {pt ? 'Todos os projetos' : 'All projects'}<Icon name="arrow-right" size={14} />
+                  </a>
+                </div>
+                <div id="nav-profile" className="nav-view" hidden>
+                  <div className="nav-profile">
+                    <div className="nav-profile-links">
+                      <a href={prefix + '#experience'}>{pt ? 'Experiência' : 'Experience'}<Icon name="arrow-right" size={14} /></a>
+                      <a href={prefix + '#skills'}>{pt ? 'Habilidades' : 'Skills'}<Icon name="arrow-right" size={14} /></a>
+                    </div>
+                    <Education />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-
+        </nav>
+        <div className="settings">
+          <div className="languages" role="group" aria-label={pt ? 'Idioma' : 'Language'}>
+            <button type="button" lang="pt-BR" aria-label="Português" aria-pressed={pt} onClick={() => setLanguage('pt')}>PT</button>
+            <button type="button" lang="en" aria-label="English" aria-pressed={!pt} onClick={() => setLanguage('en')}>EN</button>
+          </div>
+          <button className="theme" type="button" aria-label={themeLabel} title={themeLabel} onClick={toggleTheme}>
+            <Icon name={dark ? 'sun' : 'moon'} size={17} />
+          </button>
         </div>
-      </div>
-    </header>
+      </header>
+      {projectPage && (
+        <a className="project-back" href="/#projects">
+          <Icon name="arrow-left" size={14} />{pt ? 'Voltar aos projetos' : 'Back to projects'}
+        </a>
+      )}
+    </>
   );
 }

@@ -33,8 +33,8 @@ const imageUrl = image.startsWith("http") ? image : new URL(image, siteUrl).toSt
     <meta name="description" content={description} />
     <meta name="author" content="Gabriel Lemes" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#f4f1e8" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
     <meta http-equiv="Content-Language" content="pt-BR, en" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
@@ -54,6 +54,13 @@ const imageUrl = image.startsWith("http") ? image : new URL(image, siteUrl).toSt
     <script is:inline>
       (function () {
         var root = document.documentElement;
+        var theme;
+        try { theme = localStorage.getItem("theme"); } catch (_) {}
+        if (theme !== "dark" && theme !== "light") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#181a20" : "#ffffff";
         var language;
         try {
           language = localStorage.getItem("language");
@@ -67,16 +74,9 @@ const imageUrl = image.startsWith("http") ? image : new URL(image, siteUrl).toSt
       })();
     </script>
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="preload" href="/fonts/libron-regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400..800;1,400..800&family=Encode+Sans+Condensed:wght@400;500;600;700;800;900&display=swap"
-    />
+    <link rel="preload" href="/fonts/neutral-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2.2" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"

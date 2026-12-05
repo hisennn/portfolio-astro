@@ -1,46 +1,10 @@
 <details class="project-detail-overview">
-  <summary class="marker-link">
-    <span class="marker-label">
-      <span data-lang="pt">Sobre o desenvolvimento</span>
-      <span data-lang="en">About the development</span>
-    </span>
-    <svg class="overview-toggle-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-      <path class="overview-toggle-stem" d="M8 2v11" />
-      <path class="overview-toggle-left" d="M3 8l5 5" />
-      <path class="overview-toggle-right" d="M13 8l-5 5" />
-    </svg>
+  <summary>
+    <span data-lang="pt">Sobre o desenvolvimento</span>
+    <span data-lang="en">About the development</span>
+    <i class="ph ph-caret-down overview-toggle-icon" aria-hidden="true"></i>
   </summary>
   <div class="project-detail-overview-body">
     <slot />
   </div>
 </details>
-
-<script>
-  document.querySelectorAll<HTMLDetailsElement>('.project-detail-overview').forEach(details => {
-    const summary = details.querySelector('summary')!;
-    let animation: Animation | undefined;
-    let expanded = details.open;
-
-    summary.addEventListener('click', event => {
-      event.preventDefault();
-      expanded = !expanded;
-      details.dataset.expanded = String(expanded);
-      const startHeight = details.getBoundingClientRect().height;
-      animation?.cancel();
-      details.open = expanded;
-      const endHeight = details.getBoundingClientRect().height;
-
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      details.open = true;
-      animation = details.animate(
-        [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
-        { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-      );
-      animation.onfinish = () => {
-        details.open = expanded;
-        animation = undefined;
-      };
-    });
-  });
-</script>

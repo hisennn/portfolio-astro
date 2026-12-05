@@ -5,36 +5,28 @@ import { getImage } from "astro:assets";
 import type { ProjectPreviews } from "../components/Projects";
 import brc from "../assets/projects/brc-portal/dashboard.png";
 import kiromilog from "../assets/projects/kiromilog/feed.png";
-import baltimore from "../assets/projects/baltimore-reconstruction/services.webp";
-import ana from "../assets/projects/ana-zabala/project-list.webp";
-import isadora from "../assets/projects/isadora-tomazini/home.png";
-import coordinates from "../assets/projects/coordinate-saver/overview.png";
 
 const projectPreviews = Object.fromEntries(
   await Promise.all(
     Object.entries({
       brc,
       kiromilog,
-      baltimore,
-      ana,
-      isadora,
-      coordinates,
     }).map(async ([key, src]) => {
-      const image = await getImage({ src, width: 1200, height: 750, fit: "contain", background: "#e8e4d9", format: "webp", quality: 80 });
+      const image = await getImage({ src, width: 800, height: 450, fit: "cover", position: "top", format: "webp", quality: 80 });
       return [key, image.src];
     })
   )
 ) as ProjectPreviews;
 
-const title = "Gabriel Lemes | Full-Stack Web Developer";
+const title = "Gabriel Lemes | Desenvolvimento web e operações";
 const description =
-  "Portfólio de Gabriel Lemes, desenvolvedor web full stack em Batatais, SP. Aplicações web, sistemas internos, sites institucionais e projetos para clientes.";
+  "Portfólio de Gabriel Lemes, em Batatais, SP. Projetos de desenvolvimento web e experiência em atendimento ao cliente e operações.";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Gabriel Lemes",
   url: "https://gabriellemes.com",
-  jobTitle: "Full-Stack Web Developer",
+  jobTitle: ["Desenvolvimento web", "Operações"],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Batatais",

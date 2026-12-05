@@ -21,24 +21,13 @@ const texts = {
 
 export default function Education() {
   const { lang } = useLanguage();
-
+  const copy = texts[lang];
   return (
-    <section className="education-section" aria-labelledby="education-heading">
-      <h2 id="education-heading" className="section-heading">{texts[lang].title}</h2>
-
-      <div className="education-record">
-        <div className="education-main">
-          <h3>
-            {texts[lang].uniCourse}
-          </h3>
-          <p className="education-meta">
-            <span>{texts[lang].uni}</span>
-            <span aria-hidden="true"> · </span>
-            <span>{texts[lang].uniType}</span>
-          </p>
-        </div>
-        <span className="education-status">{texts[lang].status}</span>
-      </div>
+    <section id="education" className="nav-education" aria-labelledby="education-heading">
+      <h2 id="education-heading">{copy.title}</h2>
+      <p className="degree">{copy.uniCourse}</p>
+      <p>{copy.uni}</p>
+      <p>{copy.uniType} · {copy.status}</p>
     </section>
   );
 }

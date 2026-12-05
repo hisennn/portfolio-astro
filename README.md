@@ -1,6 +1,6 @@
 # Gabriel Lemes Portfolio - Astro
 
-Personal portfolio built with Astro and React, with Portuguese and English content, self-hosted Libron body typography, and editorial paper artwork.
+Personal portfolio built with Astro and React, with Portuguese and English content, self-hosted Neutral Sans typography, and editorial paper artwork.
 
 ## Commands
 

@@ -1,32 +1,19 @@
-import Header from "./components/Header";
+import PageChrome from "./components/PageChrome";
 import Hero from "./components/Hero";
-import ExperienceSkills from "./components/ExperienceSkills";
+import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import type { ProjectPreviews } from "./components/Projects";
-import Education from "./components/Education";
-import Footer from "./components/Footer";
-import { LanguageProvider } from "./contexts/LanguageContext";
-import { useImageDrift } from "./hooks/useImageDrift";
+import Skills from "./components/Skills";
 
 export default function App({ projectPreviews }: { projectPreviews: ProjectPreviews }) {
-  useImageDrift();
-
   return (
-    <LanguageProvider>
-      <div className="site-shell min-h-screen text-[var(--text-primary)]">
-        <div className="site-lift">
-          <Header />
-          <main className="home-main">
-            <div className="hero-layout">
-              <Hero />
-            </div>
-            <Projects previews={projectPreviews} />
-            <ExperienceSkills />
-            <Education />
-          </main>
-        </div>
-        <Footer />
-      </div>
-    </LanguageProvider>
+    <PageChrome>
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <Projects previews={projectPreviews} />
+        <Experience />
+        <Skills />
+      </main>
+    </PageChrome>
   );
 }

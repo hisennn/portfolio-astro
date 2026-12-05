@@ -1,5 +1,6 @@
 'use client';
 
+import Icon from './Icon';
 import { useLanguage } from '../hooks/useLanguage';
 
 const texts = {
@@ -7,8 +8,8 @@ const texts = {
     title: 'Habilidades',
     productivityTitle: 'Produtividade e organização',
     productivity: [
-      'Pacote Office (Word, Excel e PowerPoint)',
-      'Google Workspace (Docs, Sheets, Slides e Drive)'
+      'Microsoft Office (Word, Excel, PowerPoint e Outlook)',
+      'Google Workspace (Docs, Planilhas, Slides, Drive e Gmail)'
     ],
     practicesTitle: 'Práticas',
     practices: [
@@ -34,8 +35,8 @@ const texts = {
     title: 'Skills',
     productivityTitle: 'Productivity and organization',
     productivity: [
-      'Microsoft Office (Word, Excel and PowerPoint)',
-      'Google Workspace (Docs, Sheets, Slides and Drive)'
+      'Microsoft Office (Word, Excel, PowerPoint and Outlook)',
+      'Google Workspace (Docs, Sheets, Slides, Drive and Gmail)'
     ],
     practicesTitle: 'Practices',
     practices: [
@@ -59,143 +60,35 @@ const texts = {
   }
 } as const;
 
-type Skill =
-  | { name: string; icon: string; iconSrc?: never }
-  | { name: string; iconSrc: string; icon?: never };
-
-const skillGroups: Array<{
-  title: { pt: string; en: string };
-  items: Skill[];
-}> = [
-  {
-    title: { pt: 'Linguagens e front-end', en: 'Languages & frontend' },
-    items: [
-      { name: 'TypeScript', icon: 'devicon-typescript-plain' },
-      { name: 'JavaScript', icon: 'devicon-javascript-plain' },
-      { name: 'React', icon: 'devicon-react-original' },
-      { name: 'React Router', icon: 'devicon-reactrouter-plain' },
-      { name: 'Next.js', icon: 'devicon-nextjs-plain' },
-      { name: 'Astro', icon: 'devicon-astro-plain' },
-      { name: 'Tailwind CSS', icon: 'devicon-tailwindcss-original' }
-    ]
-  },
-  {
-    title: { pt: 'Backend e dados', en: 'Backend & data' },
-    items: [
-      { name: 'Node.js', icon: 'devicon-nodejs-plain' },
-      { name: 'PostgreSQL', icon: 'devicon-postgresql-plain' },
-      { name: 'Neon', iconSrc: '/icons/neon.svg' },
-      { name: 'Supabase', icon: 'devicon-supabase-plain' },
-      { name: 'Drizzle ORM', iconSrc: '/icons/drizzle.svg' }
-    ]
-  },
-  {
-    title: { pt: 'Ferramentas', en: 'Tools' },
-    items: [
-      { name: 'Git', icon: 'devicon-git-plain' },
-      { name: 'GitHub', icon: 'devicon-github-original' },
-      { name: 'npm', icon: 'devicon-npm-original-wordmark' },
-      { name: 'Bun', icon: 'devicon-bun-plain' },
-      { name: 'Figma', icon: 'devicon-figma-plain' },
-      { name: 'Cloudflare', icon: 'devicon-cloudflare-plain' }
-    ]
-  },
-  {
-    title: { pt: 'Desenvolvimento assistido por IA', en: 'AI-assisted development' },
-    items: [
-      { name: 'Claude Code', iconSrc: '/icons/claude.svg' },
-      { name: 'OpenAI Codex', iconSrc: '/icons/openai.svg' },
-      { name: 'Hermes Agent', iconSrc: '/icons/hermesagent.svg' }
-    ]
-  }
+const skillGroups = [
+  { pt: 'Linguagens e front-end', en: 'Languages & frontend', items: 'TypeScript · JavaScript · React · React Router · Next.js · Astro · Tailwind CSS' },
+  { pt: 'Backend e dados', en: 'Backend & data', items: 'Node.js · SQL · PostgreSQL · Neon · Supabase · Drizzle ORM' },
+  { pt: 'Ferramentas', en: 'Tools', items: 'Git · GitHub · npm · Bun · Figma · Cloudflare' },
+  { pt: 'Uso de IA', en: 'AI tools', items: 'Claude Code · OpenAI Codex · Hermes Agent' }
 ];
-
-const SkillItem = ({ skill }: { skill: Skill }) => {
-  return (
-    <li className="skill-card-item marker-link">
-      {skill.iconSrc ? (
-        <span
-          aria-hidden="true"
-          className="skill-card-icon"
-          style={{
-            WebkitMask: `url(${skill.iconSrc}) center / contain no-repeat`,
-            mask: `url(${skill.iconSrc}) center / contain no-repeat`
-          }}
-        />
-      ) : (
-        <i
-          aria-hidden="true"
-          className={`${skill.icon} skill-card-glyph`}
-        ></i>
-      )}
-      <span className="marker-label">{skill.name}</span>
-    </li>
-  );
-};
 
 export default function Skills() {
   const { lang } = useLanguage();
+  const copy = texts[lang];
+  const extra = [
+    { title: copy.practicesTitle, items: copy.practices.join(' · ') },
+    { title: copy.productivityTitle, items: copy.productivity.join(' · ') },
+    { title: copy.workStyleTitle, items: copy.workStyle.join(' · ') },
+    { title: lang === 'pt' ? 'Idiomas' : 'Languages', items: lang === 'pt' ? 'Inglês avançado · Espanhol básico' : 'Advanced English · Basic Spanish' }
+  ];
 
   return (
-    <section className="skills-section" aria-labelledby="skills-heading">
-      <h2 id="skills-heading" className="section-heading">{texts[lang].title}</h2>
-
-      <div className="skill-cards">
-        {skillGroups.map((group) => (
-          <div key={group.title.en} className="skill-card">
-            <h3 className="skill-card-title">{group.title[lang]}</h3>
-            <ul className="skill-card-list">
-              {group.items.map((skill) => (
-                <SkillItem key={skill.name} skill={skill} />
-              ))}
-            </ul>
-          </div>
-        ))}
+    <section id="skills" className="section-block" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">{copy.title}</h2>
+      <div className="skill-grid">
+        {skillGroups.map(group => <div className="skill-group" key={group.en}><h3>{group[lang]}</h3><p>{group.items}</p></div>)}
       </div>
-
-      <div className="skills-rows">
-        <div className="skills-row skills-row-wide">
-          <h3>{texts[lang].productivityTitle}</h3>
-          <p>
-            {texts[lang].productivity.map((item, index) => (
-              <span key={item} className="skill-inline-item">
-                {item}
-                {index < texts[lang].productivity.length - 1 && (
-                  <span className="skills-sep" aria-hidden="true"> · </span>
-                )}
-              </span>
-            ))}
-          </p>
+      <details className="additional">
+        <summary>{lang === 'pt' ? 'Mais habilidades' : 'More skills'}<Icon name="caret-down" size={14} /></summary>
+        <div className="skill-grid">
+          {extra.map(group => <div className="skill-group" key={group.title}><h3>{group.title}</h3><p>{group.items}</p></div>)}
         </div>
-
-        <div className="skills-row">
-          <h3>{texts[lang].practicesTitle}</h3>
-          <p>
-            {texts[lang].practices.map((item, index) => (
-              <span key={item} className="skill-inline-item">
-                {item}
-                {index < texts[lang].practices.length - 1 && (
-                  <span className="skills-sep" aria-hidden="true"> · </span>
-                )}
-              </span>
-            ))}
-          </p>
-        </div>
-
-        <div className="skills-row">
-          <h3>{texts[lang].workStyleTitle}</h3>
-          <p>
-            {texts[lang].workStyle.map((item, index) => (
-              <span key={item} className="skill-inline-item">
-                {item}
-                {index < texts[lang].workStyle.length - 1 && (
-                  <span className="skills-sep" aria-hidden="true"> · </span>
-                )}
-              </span>
-            ))}
-          </p>
-        </div>
-      </div>
+      </details>
     </section>
   );
 }
