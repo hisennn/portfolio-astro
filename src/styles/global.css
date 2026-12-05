@@ -159,6 +159,9 @@ main:focus { outline: none; }
 .additional summary:hover { color: var(--accent); text-decoration: underline; }
 .additional[open] summary i { rotate: 180deg; }
 .additional .skill-grid { padding-block: 7px 12px; }
+@media (min-width: 760px) {
+  .profile-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+}
 
 
 .contact { display: grid; background: var(--muted); border-radius: 11px; margin-top: clamp(49px, 7vw, 89px); overflow: hidden; }

@@ -6,11 +6,18 @@ import { useLanguage } from '../hooks/useLanguage';
 const texts = {
   pt: {
     title: 'Habilidades',
-    productivityTitle: 'Produtividade e organização',
-    productivity: [
-      'Microsoft Office (Word, Excel, PowerPoint e Outlook)',
-      'Google Workspace (Docs, Planilhas, Slides, Drive e Gmail)'
+    profile: [
+      {
+        title: 'Operações e contato com clientes',
+        items: 'Apoio ao e-commerce, à logística de loja e às rotinas de caixa. Contato com clientes na loja, por WhatsApp e e-mail.'
+      },
+      {
+        title: 'Planilhas e organização',
+        items: 'Excel e Google Planilhas para organizar e filtrar registros. Microsoft Office e Google Workspace para documentos e comunicação.'
+      },
+      { title: 'Idiomas', items: 'Inglês avançado · Espanhol básico' }
     ],
+    technicalTitle: 'Habilidades de desenvolvimento web',
     practicesTitle: 'Práticas',
     practices: [
       'Interfaces responsivas',
@@ -21,23 +28,23 @@ const texts = {
       'Uploads e arquivos',
       'Depuração',
       'Testes automatizados e CI/CD',
-      'Deploy'
-    ],
-    workStyleTitle: 'Forma de trabalho',
-    workStyle: [
-      'Atendimento e suporte ao cliente',
-      'Definição de escopo',
-      'Organização de planilhas e documentos',
-      'Acompanhamento de ajustes e entregas'
+      'Publicação e manutenção'
     ]
   },
   en: {
     title: 'Skills',
-    productivityTitle: 'Productivity and organization',
-    productivity: [
-      'Microsoft Office (Word, Excel, PowerPoint and Outlook)',
-      'Google Workspace (Docs, Sheets, Slides, Drive and Gmail)'
+    profile: [
+      {
+        title: 'Operations and customer communication',
+        items: 'Support for e-commerce, store logistics and register duties. Customer communication in store, on WhatsApp and by email.'
+      },
+      {
+        title: 'Spreadsheets and organization',
+        items: 'Excel and Google Sheets for organizing and filtering records. Microsoft Office and Google Workspace for documents and communication.'
+      },
+      { title: 'Languages', items: 'Advanced English · Basic Spanish' }
     ],
+    technicalTitle: 'Web development skills',
     practicesTitle: 'Practices',
     practices: [
       'Responsive interfaces',
@@ -48,14 +55,7 @@ const texts = {
       'File handling',
       'Debugging',
       'Automated testing and CI/CD',
-      'Deployment'
-    ],
-    workStyleTitle: 'Working style',
-    workStyle: [
-      'Customer service and support',
-      'Scope definition',
-      'Spreadsheet and document organization',
-      'Client feedback and delivery'
+      'Deployment and maintenance'
     ]
   }
 } as const;
@@ -70,23 +70,22 @@ const skillGroups = [
 export default function Skills() {
   const { lang } = useLanguage();
   const copy = texts[lang];
-  const extra = [
-    { title: copy.practicesTitle, items: copy.practices.join(' · ') },
-    { title: copy.productivityTitle, items: copy.productivity.join(' · ') },
-    { title: copy.workStyleTitle, items: copy.workStyle.join(' · ') },
-    { title: lang === 'pt' ? 'Idiomas' : 'Languages', items: lang === 'pt' ? 'Inglês avançado · Espanhol básico' : 'Advanced English · Basic Spanish' }
-  ];
 
   return (
     <section id="skills" className="section-block" aria-labelledby="skills-heading">
       <h2 id="skills-heading">{copy.title}</h2>
-      <div className="skill-grid">
-        {skillGroups.map(group => <div className="skill-group" key={group.en}><h3>{group[lang]}</h3><p>{group.items}</p></div>)}
+      <div className="skill-grid profile-skills">
+        {copy.profile.map(group => (
+          <div className="skill-group" key={group.title}><h3>{group.title}</h3><p>{group.items}</p></div>
+        ))}
       </div>
       <details className="additional">
-        <summary>{lang === 'pt' ? 'Mais habilidades' : 'More skills'}<Icon name="caret-down" size={14} /></summary>
+        <summary>{copy.technicalTitle}<Icon name="caret-down" size={14} /></summary>
         <div className="skill-grid">
-          {extra.map(group => <div className="skill-group" key={group.title}><h3>{group.title}</h3><p>{group.items}</p></div>)}
+          {skillGroups.map(group => (
+            <div className="skill-group" key={group.en}><h3>{group[lang]}</h3><p>{group.items}</p></div>
+          ))}
+          <div className="skill-group"><h3>{copy.practicesTitle}</h3><p>{copy.practices.join(' · ')}</p></div>
         </div>
       </details>
     </section>
