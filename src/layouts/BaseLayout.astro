@@ -60,7 +60,7 @@ const imageUrl = image.startsWith("http") ? image : new URL(image, siteUrl).toSt
           theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
         root.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#181a20" : "#ffffff";
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#101b2c" : "#ffffff";
         var language;
         try {
           language = localStorage.getItem("language");
@@ -74,7 +74,7 @@ const imageUrl = image.startsWith("http") ? image : new URL(image, siteUrl).toSt
       })();
     </script>
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="preload" href="/fonts/neutral-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2.2" />
     <link rel="sitemap" href="/sitemap.xml" />
     <link

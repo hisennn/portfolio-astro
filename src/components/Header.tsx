@@ -137,7 +137,8 @@ export default function Header({ projectPage = false }: { projectPage?: boolean 
   function toggleTheme() {
     const theme = dark ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#fff' : '#181a20');
+    const background = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
     try { localStorage.setItem('theme', theme); } catch {}
     setDark(!dark);
   }
