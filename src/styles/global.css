@@ -161,8 +161,8 @@ main:focus { outline: none; }
 .record-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 5px; font-size: 15px; color: var(--secondary); line-height: 1.43; }
 .record-date { color: var(--accent); font-weight: 560; }
 .record-summary { margin-top: 9px; color: var(--secondary); font-size: 16px; line-height: 1.55; }
-.record-details-trigger { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 28px; padding: 0 4px; border: 0; background: transparent; color: var(--secondary); font-size: 14px; font-weight: 500; }
-.record-details-trigger:is(:hover, :focus-visible), .role-record:has(.record-details:popover-open) .record-details-trigger { color: var(--accent); }
+.record-details-trigger { display: inline-flex; flex: none; align-items: center; gap: 5px; min-height: 30px; padding: 0 9px; border: 0; border-radius: 6px; background: color-mix(in srgb, var(--accent) 7%, var(--muted)); color: var(--fg); font-size: 14px; font-weight: 560; }
+.record-details-trigger:is(:hover, :focus-visible), .role-record:has(.record-details:popover-open) .record-details-trigger { background: color-mix(in srgb, var(--accent) 15%, var(--muted)); }
 .role-record:has(.record-details:popover-open) .record-details-trigger i { rotate: 180deg; }
 .record-details {
   --record-offset: 12px;
