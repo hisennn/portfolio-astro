@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useId, useRef } from 'react';
 import { useLanguage } from '../hooks/useLanguage';
 import Icon from './Icon';

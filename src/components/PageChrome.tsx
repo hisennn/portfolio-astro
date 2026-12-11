@@ -12,7 +12,7 @@ export default function PageChrome({ children, projectPage = false }: {
       <div className="site-shell">
         <Header projectPage={projectPage} />
         {children}
-        <Footer showArt={!projectPage} />
+        <Footer />
       </div>
     </LanguageProvider>
   );

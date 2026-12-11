@@ -1,6 +1,5 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
-import tailwindcss from "@tailwindcss/vite";
 import { createHash } from "node:crypto";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 
@@ -27,7 +26,4 @@ export default defineConfig({
       },
     },
   }],
-  vite: {
-    plugins: [tailwindcss()],
-  },
 });

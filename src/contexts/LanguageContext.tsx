@@ -1,35 +1,30 @@
-"use client";
-import { createContext, useState, useEffect } from "react";
+import { createContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 type Language = "pt" | "en";
 
 type LanguageContextType = {
   language: Language;
-  setLanguage: (lang: Language) => void;
+  setLanguage: (language: Language) => void;
 };
 
 export const LanguageContext = createContext<LanguageContextType>({
   language: "pt",
-  setLanguage: () => { },
+  setLanguage: () => {},
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("pt");
 
   useEffect(() => {
-    const language = document.documentElement.lang === "en" ? "en" : "pt";
-    setLanguageState(language);
+    setLanguageState(document.documentElement.lang === "en" ? "en" : "pt");
   }, []);
 
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    document.documentElement.setAttribute("lang", lang === "en" ? "en" : "pt-BR");
-    try {
-      localStorage.setItem("language", lang);
-    } catch (_) {
-    }
-  };
+  function setLanguage(next: Language) {
+    setLanguageState(next);
+    document.documentElement.lang = next === "en" ? "en" : "pt-BR";
+    try { localStorage.setItem("language", next); } catch {}
+  }
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage }}>

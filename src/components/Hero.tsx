@@ -25,19 +25,15 @@ export default function Hero() {
 
   return (
     <section id="inicio" className="intro" aria-labelledby="intro-heading">
-      <div>
-        <h1 id="intro-heading">Gabriel Lemes</h1>
-        <p className="role">{copy.role}</p>
-      </div>
-      <div className="intro-body">
-        <p className="lead">{copy.about}</p>
-        <p className="location">{copy.location}</p>
-        <div className="intro-links">
-          <a className="inline-link button-link" href="#contact">{copy.contact}<Icon name="arrow-up-right" size={14} /></a>
-          <a className="inline-link resume" href={`/gabriel-lemes-resume-original-${resumeLanguage}.pdf`} download>
-            {copy.resume}<Icon name="download-simple" size={14} />
-          </a>
-        </div>
+      <h1 id="intro-heading">Gabriel Lemes</h1>
+      <p className="role">{copy.role}</p>
+      <p className="lead">{copy.about}</p>
+      <p className="location"><Icon name="map-pin" size={16} />{copy.location}</p>
+      <div className="intro-links">
+        <a className="button button-primary" href="#contact">{copy.contact}<Icon name="arrow-right" size={15} /></a>
+        <a className="button button-secondary" href={`/gabriel-lemes-resume-original-${resumeLanguage}.pdf`} download>
+          {copy.resume}<Icon name="download-simple" size={15} />
+        </a>
       </div>
     </section>
   );

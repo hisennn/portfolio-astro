@@ -3,9 +3,10 @@ import { useLanguage } from '../hooks/useLanguage';
 import { projects } from '../projects';
 import Education from './Education';
 import Icon from './Icon';
+import LanguageToggle from './LanguageToggle';
 
 export default function Header({ projectPage = false }: { projectPage?: boolean }) {
-  const { lang, setLanguage } = useLanguage();
+  const { lang } = useLanguage();
   const [dark, setDark] = useState(false);
   const header = useRef<HTMLElement>(null);
   const prefix = projectPage ? '/' : '';
@@ -34,7 +35,7 @@ export default function Header({ projectPage = false }: { projectPage?: boolean 
       const bounds = masthead.getBoundingClientRect();
       const left = compact.matches ? 0 : Math.min(anchor.left - bounds.left, bounds.width - popover.offsetWidth);
       popover.style.setProperty('--menu-x', Math.round(left) + 'px');
-      popover.style.setProperty('--menu-y', Math.round(anchor.bottom - bounds.top + 1) + 'px');
+      popover.style.setProperty('--menu-y', Math.round(anchor.bottom - bounds.top + 8) + 'px');
       popover.style.setProperty('--menu-height', (views.get(active)!.scrollHeight + 2) + 'px');
     }
 
@@ -182,10 +183,7 @@ export default function Header({ projectPage = false }: { projectPage?: boolean 
           </div>
         </nav>
         <div className="settings">
-          <div className="languages" role="group" aria-label={pt ? 'Idioma' : 'Language'}>
-            <button type="button" lang="pt-BR" aria-label="Português" aria-pressed={pt} onClick={() => setLanguage('pt')}>PT</button>
-            <button type="button" lang="en" aria-label="English" aria-pressed={!pt} onClick={() => setLanguage('en')}>EN</button>
-          </div>
+          <LanguageToggle />
           <button className="theme" type="button" aria-label={themeLabel} title={themeLabel} onClick={toggleTheme}>
             <Icon name={dark ? 'sun' : 'moon'} size={17} />
           </button>

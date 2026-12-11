@@ -1,6 +1,6 @@
-'use client';
-
+import type { CSSProperties } from 'react';
 import { useLanguage } from '../hooks/useLanguage';
+import { toolGroups } from '../skills';
 
 const texts = {
   pt: {
@@ -16,7 +16,7 @@ const texts = {
       },
       { title: 'Idiomas', items: 'Inglês avançado · Espanhol básico' }
     ],
-    technicalTitle: 'Habilidades de desenvolvimento web',
+    technicalTitle: 'Desenvolvimento web',
     practicesTitle: 'Práticas',
     practices: [
       'Interfaces responsivas',
@@ -43,7 +43,7 @@ const texts = {
       },
       { title: 'Languages', items: 'Advanced English · Basic Spanish' }
     ],
-    technicalTitle: 'Web development skills',
+    technicalTitle: 'Web development',
     practicesTitle: 'Practices',
     practices: [
       'Responsive interfaces',
@@ -58,13 +58,6 @@ const texts = {
     ]
   }
 } as const;
-
-const skillGroups = [
-  { pt: 'Linguagens e front-end', en: 'Languages & frontend', items: 'TypeScript · JavaScript · React · React Router · Next.js · Astro · Tailwind CSS' },
-  { pt: 'Backend e dados', en: 'Backend & data', items: 'Node.js · SQL · PostgreSQL · Neon · Supabase · Drizzle ORM' },
-  { pt: 'Ferramentas', en: 'Tools', items: 'Git · GitHub · npm · Bun · Figma · Cloudflare' },
-  { pt: 'Uso de IA', en: 'AI tools', items: 'Claude Code · OpenAI Codex · Hermes Agent' }
-];
 
 export default function Skills() {
   const { lang } = useLanguage();
@@ -81,8 +74,18 @@ export default function Skills() {
       <div className="technical-skills">
         <h3>{copy.technicalTitle}</h3>
         <div className="skill-grid">
-          {skillGroups.map(group => (
-            <div className="skill-group" key={group.en}><h4>{group[lang]}</h4><p>{group.items}</p></div>
+          {toolGroups.map(group => (
+            <div className="skill-group" key={group.en}>
+              <h4>{group[lang]}</h4>
+              <ul className="tool-list">
+                {group.tools.map(tool => (
+                  <li key={tool.name}>
+                    <span className="tool-icon" aria-hidden="true" style={{ '--icon': `url("${tool.icon}")` } as CSSProperties} />
+                    {tool.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
           <div className="skill-group"><h4>{copy.practicesTitle}</h4><p>{copy.practices.join(' · ')}</p></div>
         </div>

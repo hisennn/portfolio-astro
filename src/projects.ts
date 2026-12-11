@@ -1,9 +1,7 @@
 export const projectCopy = {
   pt: {
     title: 'Projetos',
-    moreProjects: 'Ver mais projetos',
-    fewerProjects: 'Recolher projetos',
-    experienceLink: 'Ver experiência',
+    otherTitle: 'Outros projetos',
     brcPortal:
       'Portal interno da Baltimore Re-Construction para organizar clientes, projetos, arquivos, seleções de materiais, contratos e comunicação.',
     kiromilog:
@@ -19,9 +17,7 @@ export const projectCopy = {
   },
   en: {
     title: 'Projects',
-    moreProjects: 'See more projects',
-    fewerProjects: 'Show fewer projects',
-    experienceLink: 'View experience',
+    otherTitle: 'Other projects',
     brcPortal:
       "Baltimore Re-Construction's internal portal for organizing clients, projects, files, material selections, contracts, and communication.",
     kiromilog:

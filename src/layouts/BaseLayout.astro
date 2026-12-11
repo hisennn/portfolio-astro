@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import displayFont from "@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2?url";
+import sansFont from "@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2?url";
 
 type Props = {
   title: string;
@@ -60,7 +62,7 @@ const imageUrl = image.startsWith("http") ? image : new URL(image, siteUrl).toSt
           theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
         root.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#101b2c" : "#ffffff";
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b1220" : "#ffffff";
         var language;
         try {
           language = localStorage.getItem("language");
@@ -74,7 +76,8 @@ const imageUrl = image.startsWith("http") ? image : new URL(image, siteUrl).toSt
       })();
     </script>
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="preload" href="/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2.2" />
     <link rel="sitemap" href="/sitemap.xml" />
     <link
