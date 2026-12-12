@@ -172,8 +172,8 @@ export default function Header({ projectPage = false }: { projectPage?: boolean 
                 <div id="nav-profile" className="nav-view" hidden>
                   <div className="nav-profile">
                     <div className="nav-profile-links">
-                      <a href={prefix + '#experience'}>{pt ? 'Experiência' : 'Experience'}<Icon name="arrow-right" size={14} /></a>
-                      <a href={prefix + '#skills'}>{pt ? 'Habilidades' : 'Skills'}<Icon name="arrow-right" size={14} /></a>
+                      <a href={prefix + '#experience'}><Icon name="briefcase" size={16} />{pt ? 'Experiência' : 'Experience'}<Icon name="arrow-right" size={14} /></a>
+                      <a href={prefix + '#skills'}><Icon name="toolbox" size={16} />{pt ? 'Habilidades' : 'Skills'}<Icon name="arrow-right" size={14} /></a>
                     </div>
                     <Education />
                   </div>

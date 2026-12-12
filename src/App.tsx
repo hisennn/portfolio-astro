@@ -2,7 +2,7 @@ import PageChrome from "./components/PageChrome";
 import Hero from "./components/Hero";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
-import type { ProjectPreviews } from "./components/Projects";
+import type { ProjectPreviews } from "./projects";
 import Skills from "./components/Skills";
 
 export default function App({ projectPreviews }: { projectPreviews: ProjectPreviews }) {

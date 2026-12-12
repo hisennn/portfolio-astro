@@ -1,13 +1,18 @@
 import { useLanguage } from '../hooks/useLanguage';
 import { projects, projectCopy } from '../projects';
-import type { Project } from '../projects';
+import type { Project, ProjectPreviews } from '../projects';
 import Icon from './Icon';
 
-type FeaturedProject = Extract<Project, { preview: string }>;
-export type ProjectPreviews = Record<FeaturedProject['preview'], string>;
+const featured = projects.filter(item => item.featured);
+const otherProjects = projects.filter(item => !item.featured);
 
-const featured = projects.filter((item): item is FeaturedProject => 'preview' in item);
-const otherProjects = projects.filter(item => !('preview' in item));
+function ProjectPreview({ project, src }: { project: Project; src: string }) {
+  return (
+    <div className="project-preview" data-tone={project.tone}>
+      <img src={src} alt="" decoding="async" loading="lazy" width={800} height={450} />
+    </div>
+  );
+}
 
 export default function Projects({ previews }: { previews: ProjectPreviews }) {
   const { lang } = useLanguage();
@@ -20,9 +25,7 @@ export default function Projects({ previews }: { previews: ProjectPreviews }) {
         {featured.map(item => (
           <article key={item.href}>
             <a className="card project-link" href={item.href}>
-              <div className="project-preview">
-                <img src={previews[item.preview]} alt="" decoding="async" width={800} height={450} />
-              </div>
+              <ProjectPreview project={item} src={previews[item.preview]} />
               <div className="project-body">
                 <div className="project-heading"><h3>{item.name}</h3><Icon name="arrow-up-right" size={17} /></div>
                 <p>{copy[item.descKey]}</p>
@@ -36,10 +39,12 @@ export default function Projects({ previews }: { previews: ProjectPreviews }) {
         <ul>
           {otherProjects.map(item => (
             <li key={item.href}>
-              <a href={item.href} className="project-index-link">
-                <strong>{item.name}</strong>
-                <span>{copy[item.descKey]}</span>
-                <Icon name="arrow-up-right" size={15} />
+              <a href={item.href} className="card project-mini">
+                <ProjectPreview project={item} src={previews[item.preview]} />
+                <span className="project-mini-body">
+                  <span className="project-heading"><strong>{item.name}</strong><Icon name="arrow-up-right" size={15} /></span>
+                  <span className="project-mini-description">{copy[item.descKey]}</span>
+                </span>
               </a>
             </li>
           ))}

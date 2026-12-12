@@ -34,38 +34,13 @@ export const projectCopy = {
 } as const;
 
 export const projects = [
-  {
-    name: 'BRC Client Portal',
-    href: '/projects/brc-client-portal/',
-    descKey: 'brcPortal',
-    preview: 'brc'
-  },
-  {
-    name: 'Kiromilog',
-    href: '/projects/kiromilog/',
-    descKey: 'kiromilog',
-    preview: 'kiromilog'
-  },
-  {
-    name: 'Baltimore Re-Construction',
-    href: '/projects/baltimore-reconstruction/',
-    descKey: 'baltre'
-  },
-  {
-    name: 'Ana Zabala Portfolio',
-    href: '/projects/ana-zabala/',
-    descKey: 'ana'
-  },
-  {
-    name: 'Isadora Tomazini',
-    href: '/projects/isadora-tomazini/',
-    descKey: 'isaPsi'
-  },
-  {
-    name: 'Coordinate Saver',
-    href: '/projects/coordinate-saver/',
-    descKey: 'coord'
-  }
+  { name: 'BRC Client Portal', href: '/projects/brc-client-portal/', descKey: 'brcPortal', preview: 'brc', tone: 'clay', featured: true },
+  { name: 'Kiromilog', href: '/projects/kiromilog/', descKey: 'kiromilog', preview: 'kiromilog', tone: 'moss', featured: true },
+  { name: 'Baltimore Re-Construction', href: '/projects/baltimore-reconstruction/', descKey: 'baltre', preview: 'baltre', tone: 'ochre', featured: false },
+  { name: 'Ana Zabala Portfolio', href: '/projects/ana-zabala/', descKey: 'ana', preview: 'ana', tone: 'stone', featured: false },
+  { name: 'Isadora Tomazini', href: '/projects/isadora-tomazini/', descKey: 'isaPsi', preview: 'isaPsi', tone: 'rose', featured: false },
+  { name: 'Coordinate Saver', href: '/projects/coordinate-saver/', descKey: 'coord', preview: 'coord', tone: 'mist', featured: false }
 ] as const;
 
 export type Project = (typeof projects)[number];
+export type ProjectPreviews = Record<Project['preview'], string>;

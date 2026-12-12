@@ -5,6 +5,7 @@ import Icon from './Icon';
 const texts = {
   pt: {
     title: 'Experiência',
+    present: 'atual',
     remote: 'Remoto',
     onsite: 'Presencial',
     details: 'Detalhes',
@@ -12,6 +13,7 @@ const texts = {
   },
   en: {
     title: 'Experience',
+    present: 'Present',
     remote: 'Remote',
     onsite: 'On-site',
     details: 'Details',
@@ -26,7 +28,7 @@ const experiences = [
       pt: 'Auxiliar de logística e operações de loja',
       en: 'Store Operations and Logistics Assistant'
     },
-    date: { pt: 'dez. 2026 — atual', en: 'Dec 2026 — Present' },
+    start: { pt: 'dez. 2026', en: 'Dec 2026' },
     summary: {
       pt: 'Apoio a operação do e-commerce e a logística da loja. Também ajudo no caixa, onde tenho contato com clientes.',
       en: 'I support e-commerce operations and store logistics. I also help at the register, where I interact with customers.'
@@ -37,7 +39,7 @@ const experiences = [
   {
     company: 'Baltimore Re-Construction, LLC',
     role: { pt: 'Desenvolvedor de software e operações', en: 'Software Developer and Operations' },
-    date: { pt: 'out. 2025 — atual', en: 'Oct 2025 — Present' },
+    start: { pt: 'out. 2025', en: 'Oct 2025' },
     summary: {
       pt: 'Desenvolvo o portal de clientes e mantenho o site da empresa. Também cuido da comunicação com clientes e organizo planilhas e documentos da operação.',
       en: 'I develop the client portal and maintain the company website. I also communicate with clients and organize spreadsheets and documents for day-to-day operations.'
@@ -86,7 +88,7 @@ const experiences = [
   {
     company: 'Freelancer',
     role: { pt: 'Desenvolvedor de software', en: 'Software Developer' },
-    date: { pt: 'abr. 2025 — atual', en: 'Apr 2025 — Present' },
+    start: { pt: 'abr. 2025', en: 'Apr 2025' },
     summary: {
       pt: 'Crio sites responsivos e aplicações web para profissionais e pequenas empresas, do escopo à publicação.',
       en: 'I build responsive websites and web apps for professionals and small businesses, from scoping to launch.'
@@ -107,7 +109,8 @@ const experiences = [
   {
     company: 'Trail Dev',
     role: { pt: 'Estagiário em Desenvolvimento de Software', en: 'Software Development Intern' },
-    date: { pt: 'mar. 2025 — jul. 2025', en: 'Mar 2025 — Jul 2025' },
+    start: { pt: 'mar. 2025', en: 'Mar 2025' },
+    end: { pt: 'jul. 2025', en: 'Jul 2025' },
     summary: {
       pt: 'Recriei o site da Pluralsign em Next.js e fiz atualizações no site da Inovaice.',
       en: 'I rebuilt the Pluralsign website in Next.js and made updates to the Inovaice website.'
@@ -201,7 +204,9 @@ function ExperienceRecord({ exp, lang }: { exp: (typeof experiences)[number]; la
         </div>
         <p className="record-role">{exp.role[lang]}</p>
         <p className="record-meta">
-          <span className="record-date">{exp.date[lang]}</span>
+          <span className="record-date">
+            {exp.start[lang]} — {exp.end ? exp.end[lang] : <span className="record-current">{texts[lang].present}</span>}
+          </span>
           <span>{exp.locationDetails[lang]} · {texts[lang][exp.type]}</span>
         </p>
       </header>

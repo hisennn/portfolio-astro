@@ -1,6 +1,6 @@
 # Gabriel Lemes Portfolio - Astro
 
-Personal portfolio built with Astro and React, with Portuguese and English content and self-hosted Funnel Sans and Funnel Display typography.
+Personal portfolio built with Astro and React, with Portuguese and English content and self-hosted Funnel Sans typography.
 
 ## Commands
 

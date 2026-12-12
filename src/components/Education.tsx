@@ -1,19 +1,16 @@
 import { useLanguage } from '../hooks/useLanguage';
+import Icon from './Icon';
 
 const texts = {
   pt: {
     title: 'Formação',
-    status: 'Concluído em jul. 2026',
-    uni: 'Centro Universitário Claretiano',
-    uniCourse: 'Análise e Desenvolvimento de Sistemas',
-    uniType: 'Tecnólogo'
+    course: 'Análise e Desenvolvimento de Sistemas',
+    summary: 'Claretiano · concluído em 2026'
   },
   en: {
     title: 'Education',
-    status: 'Completed Jul. 2026',
-    uni: 'Claretiano University Center',
-    uniCourse: 'Systems Analysis and Development',
-    uniType: 'Technologist Degree'
+    course: 'Systems Analysis and Development',
+    summary: 'Claretiano · completed in 2026'
   }
 } as const;
 
@@ -21,11 +18,13 @@ export default function Education() {
   const { lang } = useLanguage();
   const copy = texts[lang];
   return (
-    <section id="education" className="nav-education" aria-labelledby="education-heading">
-      <h2 id="education-heading">{copy.title}</h2>
-      <p className="degree">{copy.uniCourse}</p>
-      <p>{copy.uni}</p>
-      <p>{copy.uniType} · {copy.status}</p>
+    <section id="education" className="nav-education" data-tone="ochre" aria-labelledby="education-heading">
+      <span className="nav-education-icon"><Icon name="graduation-cap" size={18} /></span>
+      <div>
+        <h2 id="education-heading">{copy.title}</h2>
+        <p className="degree">{copy.course}</p>
+        <p>{copy.summary}</p>
+      </div>
     </section>
   );
 }
