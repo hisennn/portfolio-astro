@@ -8,6 +8,7 @@ import LanguageToggle from './LanguageToggle';
 export default function Header({ projectPage = false }: { projectPage?: boolean }) {
   const { lang } = useLanguage();
   const [dark, setDark] = useState(false);
+  const themeChange = useRef({ running: false, pending: false });
   const header = useRef<HTMLElement>(null);
   const prefix = projectPage ? '/' : '';
   const pt = lang === 'pt';
@@ -114,6 +115,15 @@ export default function Header({ projectPage = false }: { projectPage?: boolean 
       if (!active || (event.target !== active && !popover.contains(event.target as Node))) return;
       if (event.relatedTarget !== active && !popover.contains(event.relatedTarget as Node | null)) showMenu();
     }, options);
+    // Presses begun during a view transition can land on <html> even after it ends.
+    const themeButton = masthead.querySelector<HTMLButtonElement>('.theme')!;
+    document.addEventListener('click', event => {
+      if (event.target !== document.documentElement) return;
+      const { left, right, top, bottom } = themeButton.getBoundingClientRect();
+      if (event.clientX >= left && event.clientX <= right && event.clientY >= top && event.clientY <= bottom) {
+        themeButton.click();
+      }
+    }, options);
     document.addEventListener('click', event => {
       if (!(event.target instanceof Element)) return;
       if (!navigation.contains(event.target) || event.target.closest('.nav-contact')) showMenu();
@@ -135,13 +145,61 @@ export default function Header({ projectPage = false }: { projectPage?: boolean 
     };
   }, []);
 
-  function toggleTheme() {
-    const theme = dark ? 'light' : 'dark';
-    document.documentElement.dataset.theme = theme;
-    const background = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
-    try { localStorage.setItem('theme', theme); } catch {}
-    setDark(!dark);
+  async function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
+    const change = themeChange.current;
+    if (change.running) {
+      // Pairs of clicks cancel out, leaving at most one more reveal.
+      change.pending = !change.pending;
+      const reveal = document.getAnimations().find(animation =>
+        animation instanceof CSSAnimation && animation.animationName === 'theme-reveal'
+      );
+      reveal?.updatePlaybackRate(2.5);
+      return;
+    }
+
+    const button = event.currentTarget;
+    const root = document.documentElement;
+
+    function applyTheme() {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      const background = getComputedStyle(root).getPropertyValue('--bg').trim();
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
+      try { localStorage.setItem('theme', theme); } catch {}
+      setDark(theme === 'dark');
+    }
+
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      applyTheme();
+      return;
+    }
+
+    change.running = true;
+    try {
+      do {
+        change.pending = false;
+        positionReveal(button);
+        await document.startViewTransition(applyTheme).finished;
+      } while (change.pending);
+    } finally {
+      root.style.removeProperty('--theme-origin');
+      root.style.removeProperty('--theme-radius');
+      change.running = false;
+    }
+  }
+
+  function positionReveal(button: HTMLButtonElement) {
+    const orb = document.querySelector('.landscape .orb')?.getBoundingClientRect();
+    let origin = button.getBoundingClientRect();
+    if (orb && header.current) {
+      const center = orb.top + orb.height / 2;
+      if (center > header.current.getBoundingClientRect().bottom && center < innerHeight) origin = orb;
+    }
+    const x = origin.left + origin.width / 2;
+    const y = origin.top + origin.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.documentElement.style.setProperty('--theme-origin', `${x}px ${y}px`);
+    document.documentElement.style.setProperty('--theme-radius', `${radius}px`);
   }
 
   const themeLabel = dark ? (pt ? 'Usar tema claro' : 'Use light theme') : (pt ? 'Usar tema escuro' : 'Use dark theme');

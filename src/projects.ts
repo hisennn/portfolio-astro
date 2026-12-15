@@ -7,11 +7,11 @@ export const projectCopy = {
     kiromilog:
       'Aplicação para acompanhar animes e mangás, com listas, perfis, favoritos, mensagens e atualizações em tempo real.',
     baltre:
-      'Site institucional da Baltimore Re-Construction com serviços, regiões atendidas, trabalhos realizados e canais de contato.',
+      'Site da construtora com obras, serviços, regiões atendidas e contato.',
     isaPsi:
-      'Site profissional da psicóloga Isadora Tomazini, com apresentação do atendimento e canais de contato.',
+      'Site da psicóloga com informações sobre o atendimento e formas de contato.',
     ana:
-      'Portfólio de arquitetura com os projetos da Ana Zabala e acesso direto aos canais de contato.',
+      'Portfólio com projetos e contato da arquiteta Ana Zabala.',
     coord:
       'Ferramenta para salvar, organizar e reencontrar coordenadas do Minecraft.'
   },
@@ -23,11 +23,11 @@ export const projectCopy = {
     kiromilog:
       'An anime and manga tracker with lists, profiles, favorites, messages, and real-time updates.',
     baltre:
-      "Baltimore Re-Construction's company website with services, service areas, completed work, and contact options.",
+      "The builder's website with past work, services, areas served and contact details.",
     isaPsi:
-      "A professional website for psychologist Isadora Tomazini, presenting her practice and contact options.",
+      "A psychologist's website with details about her practice and how to get in touch.",
     ana:
-      "An architecture portfolio presenting Ana Zabala's projects and contact information.",
+      "Architect Ana Zabala's projects and contact details.",
     coord:
       'A tool for saving, organizing, and finding Minecraft coordinates.'
   }
