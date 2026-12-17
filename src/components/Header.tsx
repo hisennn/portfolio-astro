@@ -183,7 +183,6 @@ export default function Header({ projectPage = false }: { projectPage?: boolean 
       } while (change.pending);
     } finally {
       root.style.removeProperty('--theme-origin');
-      root.style.removeProperty('--theme-radius');
       change.running = false;
     }
   }
@@ -197,9 +196,7 @@ export default function Header({ projectPage = false }: { projectPage?: boolean 
     }
     const x = origin.left + origin.width / 2;
     const y = origin.top + origin.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     document.documentElement.style.setProperty('--theme-origin', `${x}px ${y}px`);
-    document.documentElement.style.setProperty('--theme-radius', `${radius}px`);
   }
 
   const themeLabel = dark ? (pt ? 'Usar tema claro' : 'Use light theme') : (pt ? 'Usar tema escuro' : 'Use dark theme');

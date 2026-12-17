@@ -146,8 +146,10 @@ body:has(.intro) {
 .intro-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
 .landscape {
-  --sky: #fff0df;
-  --ink: #bf5928;
+  container-type: size;
+  --scene-mask: linear-gradient(to right,
+    transparent 24%, rgb(0 0 0 / .04) 34%, rgb(0 0 0 / .15) 44%,
+    rgb(0 0 0 / .55) 56%, rgb(0 0 0 / .94) 66%, black 71%);
   position: absolute;
   z-index: -1;
   inset: -110px auto calc(-1 * var(--project-gap)) 50%;
@@ -155,18 +157,12 @@ body:has(.intro) {
   width: 100cqw;
   overflow: hidden;
   pointer-events: none;
-  mask-image: linear-gradient(to top,
+  mask-image: var(--scene-mask), linear-gradient(to top,
     transparent,
-    rgb(0 0 0 / .14) var(--project-gap),
-    rgb(0 0 0 / .84) calc(2 * var(--project-gap)),
-    black calc(2.5 * var(--project-gap)));
-}
-.landscape::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: var(--sky);
-  mask-image: linear-gradient(120deg, transparent 24%, black);
+    rgb(0 0 0 / .10) var(--project-gap),
+    rgb(0 0 0 / .72) calc(2 * var(--project-gap)),
+    black calc(3 * var(--project-gap)));
+  mask-composite: intersect;
 }
 .landscape::after {
   --glint: rgb(255 255 255 / .32);
@@ -184,27 +180,27 @@ body:has(.intro) {
   mask-image: linear-gradient(to right, transparent 28%, black 74%);
 }
 :root[data-theme="dark"] .landscape::after { --glint: rgb(255 255 255 / .06); }
-.landscape svg {
+.landscape-scene {
+  --orb-x: 60%;
   position: absolute;
-  bottom: var(--project-gap);
-  right: 0;
-  width: min(72vw, clamp(920px, 120svh, 1200px));
-  mask-image: linear-gradient(to right, transparent 14%, black 46%);
+  bottom: 0;
+  left: max(70%, 100% - 66cqh);
+  transform: translateX(calc(-1 * var(--orb-x)));
+  height: calc(100% - 42px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 30%);
 }
-.moon-shadow { transform: translate(180px, -80px); }
-.stars > * { opacity: 0; }
-.stars circle { fill-opacity: .72; }
-.birds use { opacity: .75; }
-.ridge { color: color-mix(in srgb, var(--ink) 24%, var(--sky)); }
-.ridge + .ridge { color: color-mix(in srgb, var(--ink) 35%, var(--sky)); }
-.ridge:last-child { color: color-mix(in srgb, var(--ink) 50%, var(--sky)); }
-:root[data-theme="dark"] .landscape { --sky: #121d34; --ink: #96b9ec; }
-:root[data-theme="dark"] .orb { transform: translate(63px, -92px) scale(.69); }
-:root[data-theme="dark"] .moon-shadow { transform: translate(41px, -32px); }
-:root[data-theme="dark"] #daylight stop:first-child { stop-color: #fffef2; }
-:root[data-theme="dark"] #daylight stop:last-child { stop-color: #cfdef9; }
-:root[data-theme="dark"] .birds use { opacity: 0; }
-:root[data-theme="dark"] .stars > * { opacity: .85; }
+/* The poster and the canvas share the same day/night crop, even before playback. */
+.landscape-scene canvas {
+  display: block;
+  width: 100%;
+  height: 200%;
+  background: url('/horizonte-temas.webp') center / cover;
+}
+:root[data-theme="dark"] .landscape-scene canvas { transform: translateY(-50%); }
+.orb { position: absolute; left: var(--orb-x); top: 36%; }
+:root[data-theme="dark"] .orb { top: 27%; }
 .intro + .section-block { margin-top: var(--project-gap); }
 
 .section-block { margin-top: clamp(56px, 8vw, 104px); }
@@ -326,14 +322,25 @@ body:has(.intro) {
 .social a { display: inline-flex; align-items: center; gap: 7px; }
 .contact small { display: block; margin-top: 32px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / .12); font-size: 14px; color: #8a929e; }
 
+@property --theme-radius {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   ::view-transition { pointer-events: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-  ::view-transition-new(root) { animation: theme-reveal 480ms cubic-bezier(.4, 0, .2, 1) both; }
+  ::view-transition-new(root) {
+    --feather: clamp(76px, 12vmax, 190px);
+    mask-image: radial-gradient(circle farthest-corner at var(--theme-origin),
+      black var(--theme-radius), transparent calc(var(--theme-radius) + var(--feather)));
+    animation: theme-reveal 480ms cubic-bezier(.32, 0, .18, 1) both;
+  }
   @keyframes theme-reveal {
-    from { clip-path: circle(0 at var(--theme-origin)); }
-    to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
+    from { --theme-radius: calc(-1 * var(--feather)); }
+    to { --theme-radius: 100%; }
   }
 
   .intro { --ease-out: cubic-bezier(.2, .7, .2, 1); }
@@ -343,64 +350,20 @@ body:has(.intro) {
   .lead, .intro-links { animation: appear 720ms var(--ease-out) backwards; }
   .lead { animation-delay: 150ms; }
   .intro-links { animation-delay: 235ms; }
-  .landscape stop { transition: stop-color 420ms ease; }
-  .stars > * {
-    transform-box: fill-box;
-    transform-origin: center;
-    transform: translate(6px, 23px) scale(.45);
-    transition: opacity 240ms ease, transform 480ms cubic-bezier(.32, .1, .22, 1);
-  }
-  .stars > :nth-child(3n + 1) { transform: translate(-8px, 36px) scale(.3); --rise: 140ms; }
-  .stars > :nth-child(3n + 2) { transform: translate(-3px, 16px) scale(.6); --rise: 205ms; }
-  :root[data-theme="dark"] .stars > * {
-    transform: none;
-    transition-delay: var(--rise, 80ms);
-    transition-duration: 320ms, 560ms;
-  }
-  .birds g:first-child { --arrival: 165ms; --lift: 24px; }
-  .birds g:last-child { --arrival: 230ms; --lift: 46px; }
-  .birds use {
-    transition: opacity 260ms ease, translate 620ms var(--ease-out), transform 560ms ease-out;
-    transition-delay: var(--arrival, 100ms);
-    animation: wingbeat 540ms ease-in-out var(--arrival, 100ms);
-  }
-  :root[data-theme="dark"] .birds use {
-    translate: 0 var(--lift, 34px);
-    transform: translateX(-78px) rotate(-14deg);
-    transition-delay: 0ms;
-    animation: none;
-  }
-  @starting-style {
-    .birds use { opacity: 0; translate: -72px 30px; }
-  }
-  .orb, .moon-shadow { transition: transform 600ms cubic-bezier(.45, 0, .15, 1); }
-  .orbit > g { animation: sunrise 1450ms var(--ease-out) backwards; }
-  .ridge > g { animation: settle 1350ms var(--ease-out) var(--delay, 0ms) backwards; }
-  .ridge + .ridge { --delay: 90ms; --drift: -5%; }
-  .ridge:last-child { --delay: 175ms; --drift: 7%; }
-
   @keyframes name-in { from { transform: translateY(105%); } }
   @keyframes appear { from { opacity: 0; transform: translateY(18px); } }
-  @keyframes sunrise { from { translate: 0 35%; } }
-  @keyframes wingbeat {
-    35% { scale: 1 -.55; }
-    72% { scale: 1 1.12; }
-  }
-  @keyframes settle { from { transform: translate(var(--drift, 4%), 12%); } }
 
   @supports (animation-timeline: view()) {
     .intro { view-timeline-name: --intro; }
-    .intro-copy, .landscape svg, .orbit, .ridge:last-child {
+    .intro-copy, .landscape-scene {
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: --intro;
       animation-range: exit;
     }
     .intro-copy:not(:has(:focus-visible)) { animation-name: intro-out; }
-    .landscape svg, .orbit, .ridge:last-child { animation-name: parallax; }
-    .orbit { --depth: 30%; }
-    .ridge:last-child { --depth: -18%; }
-    @keyframes parallax { to { translate: 0 var(--depth, 35%); } }
+    .landscape-scene { animation-name: parallax; }
+    @keyframes parallax { to { translate: 0 22%; } }
     @keyframes intro-out {
       25% { opacity: 1; }
       85%, 100% { opacity: 0; translate: 0 22%; }
@@ -454,10 +417,19 @@ body:has(.intro) {
   .project-mini-body { align-content: center; padding: 14px; }
 }
 @media (max-width: 720px) {
-  .intro { min-height: auto; padding-block: 52px clamp(234px, 66vw, 368px); }
+  .intro {
+    --scene-height: clamp(256px, 71vw, 396px);
+    min-height: auto;
+    padding-block: 52px var(--scene-height);
+  }
   .intro h1 { font-size: min(12.6vw, 72px); margin-bottom: 16px; }
   .lead { max-width: 48ch; }
-  .landscape svg { width: min(134vw, 800px); right: -10vw; bottom: calc(var(--project-gap) - 7vw); mask-image: none; }
+  .landscape { --scene-mask: linear-gradient(black, black); }
+  .landscape-scene {
+    left: var(--orb-x);
+    height: calc(var(--scene-height) + var(--project-gap));
+    mask-image: linear-gradient(to bottom, transparent, black 21%);
+  }
   .masthead { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 0; padding: 6px 6px 4px 16px; }
   .main-nav { grid-row: 2; grid-column: 1 / -1; margin-left: -12px; }
   .nav-popover { width: 100%; }
