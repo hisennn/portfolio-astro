@@ -243,7 +243,9 @@ export default function Experience() {
   return (
     <section id="experience" className="section-block career" aria-labelledby="experience-heading">
       <h2 id="experience-heading">{texts[lang].title}</h2>
-      {experiences.map(exp => <ExperienceRecord key={exp.company} exp={exp} lang={lang} />)}
+      <div>
+        {experiences.map(exp => <ExperienceRecord key={exp.company} exp={exp} lang={lang} />)}
+      </div>
     </section>
   );
 }
